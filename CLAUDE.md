@@ -53,11 +53,10 @@ read; there is no compatibility path and no `varstore` alias.
 
 The CLI was briefly renamed, to Pendium (`pendium-gt`, #19) and then **gtset**
 (#20, which also moved the archive marker to `gtset.json.gz`); both renames were
-reverted. Unlike the varstore rename, the gtset marker stays readable: cghts reads
-`gtset.json.gz` (`PreviousStoreManifestFile`) when `gtstore.json.gz` is absent,
-and the next `bind` or `gvcf-attach` moves it back (`bind_marker_test.go`). Query
-provenance header lines are `##gtstore_*` again (they were `##pendium_*` and then
-`##gtset_*` in between).
+reverted. `gtset.json.gz` is not read: an archive bound under that name is
+re-bound with `gtstore bind`, which writes `gtstore.json.gz` from its volumes.
+Query provenance header lines are `##gtstore_*` again (they were `##pendium_*` and
+then `##gtset_*` in between).
 
 ## Commands
 
